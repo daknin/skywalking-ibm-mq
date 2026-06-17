@@ -1,0 +1,23 @@
+name: skywalking-ibm-mq
+services:
+  ibm-wmq:
+    image: artifactory.platform.dps.ns2s.corp.hmrc.gov.uk/risk-docker/ibm-messaging/mq:9.3.0.15-r1
+    ports:
+      - "6014:1414"
+      - "6443:9443"
+    environment:
+      MQ_QMGR_NAME: QM1
+      LICENSE: accept
+    logging:
+      driver: "json-file"
+      options:
+        mode: "non-blocking"
+        max-size: "400m"
+        max-file: "2"
+    healthcheck:
+      test: ["CMD-SHELL", "healthCheck.sh || exit 1"]
+      start_period: 60s
+      start_interval: 1s
+      timeout: 5s
+      retries: 8
+
